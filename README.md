@@ -1,3 +1,5 @@
+
+
 # Docker-proxy
 群晖 docker 透明代理配置
 本文内容是通过docker容器的方法来部署v2fly-core透明代理的，下文示例是基于群晖部署的，如果你是在普通的Linux主机上运行这个docker，则可以跳过前面处理内核模块的几步。
@@ -44,7 +46,7 @@ ifconfig macvlan_host up
 ifconfig macvlan_host up
 
 # 配置静态路由使宿主机可以访问容器（可以使用具体的IP或者IP段）
-ip route add 192.168.1.230 dev macvlan_host
+ip route add 192.168.20.18 dev macvlan_host
 ```
 
 其中 `macvlan_host` 为我们创建的 `macvlan` `的名称，type` 为 `macvlan`，`mode` 为 `bridge`，ip 地址为同网段一个没有被占用的 ip（子网掩码和上面创建的容器 macvlan 相同）。
